@@ -1,0 +1,11 @@
+RewriteEngine On
+RewriteBase /
+
+# Разрешаем доступ к картинкам
+<FilesMatch "\.(jpg|jpeg|png|gif|webp)$">
+    Order Allow,Deny
+    Allow from all
+</FilesMatch>
+
+# Переписываем пути к картинкам
+RewriteRule ^assets/images/(.*)$ assets/images/$1 [L,NC]
